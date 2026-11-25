@@ -1,4 +1,4 @@
-import { env } from '@/config/env'
+import { env } from '../config/env'
 
 export const API = {
   baseUrl: env.BASE_URL,

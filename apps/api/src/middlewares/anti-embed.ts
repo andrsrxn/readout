@@ -1,6 +1,6 @@
+import { ERRORS_HTTP } from '@readout/constants/errors'
 import { createMiddleware } from 'hono/factory'
 import { HTTPException } from 'hono/http-exception'
-import { ERRORS_HTTP } from '@readout/constants/errors'
 
 const BLOCKED_DESTINATIONS = new Set(['iframe', 'frame', 'embed', 'object'])
 

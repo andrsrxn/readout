@@ -1,4 +1,4 @@
-import { generateApiResponseSuccess } from '@/utils/api'
+import { generateApiResponseSuccess } from '../../utils/api'
 import { COMPANY } from '@readout/constants/company'
 import { Hono } from 'hono'
 

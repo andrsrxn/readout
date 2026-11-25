@@ -1,5 +1,5 @@
 // import { zValidator } from '@hono/zod-validator'
-// import { sendFieldValidationErrors } from '@/utils/errors'
+// import { sendFieldValidationErrors } from '../utils/errors'
 
 // export const validateNoteOrderData = zValidator('json', updateNoteOrderSchema, result => {
 //   if (!result.success) {

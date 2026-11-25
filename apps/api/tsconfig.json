@@ -2,10 +2,7 @@
   "extends": "@readout/ts-config/base",
   "compilerOptions": {
     "tsBuildInfoFile": "./.tsbuildinfo",
-    "types": ["bun"],
-    "paths": {
-      "@/*": ["./src/*"]
-    }
+    "types": ["bun"]
   },
   "include": ["src", "scripts"],
   "exclude": ["node_modules"]

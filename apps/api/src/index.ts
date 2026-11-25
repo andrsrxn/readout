@@ -1,6 +1,7 @@
-import { env } from '@/config/env'
-import { handleFatalCrash, handleShutdown } from '@/utils/errors'
-import { app } from '@/app'
+import { env } from './config/env'
+import { handleFatalCrash, handleShutdown } from './utils/errors'
+import { app } from './app'
+import process from 'node:process'
 
 const server = Bun.serve({
   port: env.PORT,

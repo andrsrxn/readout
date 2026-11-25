@@ -1,9 +1,11 @@
-import { generateApiResponseError } from '@/utils/api'
+import process from 'node:process'
 import { ERRORS_HTTP } from '@readout/constants/errors'
 import type { Context } from 'hono'
 import type { $ZodError } from 'zod/v4/core'
+import { generateApiResponseError } from './api'
 
 let isShuttingDown = false
+const SHUTDOWN_TIMEOUT = 10_000
 
 export async function handleShutdown({
   signal,
@@ -12,7 +14,9 @@ export async function handleShutdown({
   signal: string
   server: Bun.Server<undefined>
 }) {
-  if (isShuttingDown) return
+  if (isShuttingDown) {
+    return
+  }
   isShuttingDown = true
 
   console.log(`\nReceived ${signal}. Starting graceful shutdown...`)
@@ -21,7 +25,7 @@ export async function handleShutdown({
   const forceExitTimeout = setTimeout(() => {
     console.error('Graceful shutdown timed out. Forcefully terminating.')
     process.exit(1)
-  }, 10_000)
+  }, SHUTDOWN_TIMEOUT)
 
   try {
     // Stop accepting new connections and wait for active requests to finish
