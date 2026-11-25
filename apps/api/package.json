@@ -8,6 +8,7 @@
     "pnpm": "^12"
   },
   "scripts": {
+    "start": "bun run dist/api/index.js",
     "dev": "bun run --hot src/index.ts",
     "build": "bun build src/index.ts --compile --outfile dist/api && echo Build finished.",
     "lint": "biome check && echo Lint finished.",
