@@ -7,19 +7,18 @@ import { compress } from 'hono/compress'
 import { secureHeaders } from 'hono/secure-headers'
 import { logger as requestLogger } from 'hono/logger'
 import { cors } from 'hono/cors'
-import type { ApplyGlobalResponse } from 'hono/client'
 import { TIMEOUT_REQUEST, type ApiResponseError } from '@readout/constants/api'
 import { ERRORS_HTTP } from '@readout/constants/errors'
 import { timeout } from 'hono/timeout'
 import { HTTPException } from 'hono/http-exception'
 import { handleFatalCrash, handleShutdown } from './utils/errors'
 import { antiEmbed } from './middlewares/anti-embed'
-import type { StatusCodeClientError, StatusCodeServerError } from '@readout/constants/status'
 import { bodyLimit } from 'hono/body-limit'
 import { generateApiResponseError } from '@/utils/api'
 import { requestId } from 'hono/request-id'
 import { generateShortId } from '@/utils/tokens'
 import v1Routes from '@/routes/v1'
+import process from 'node:process'
 
 const app = new Hono({
   strict: false,
@@ -29,7 +28,8 @@ const app = new Hono({
   .use(compress())
   .use(
     bodyLimit({
-      maxSize: 1024 * 1024, // 1MB global limit
+      // biome-ignore lint/style/noMagicNumbers: 1 MB
+      maxSize: 1024 * 1024,
       onError: c => {
         return generateApiResponseError({ error: ERRORS_HTTP.payloadTooLarge, c })
       },
@@ -69,7 +69,7 @@ const app = new Hono({
   .use(antiEmbed)
   .use(timeout(TIMEOUT_REQUEST, new HTTPException(ERRORS_HTTP.requestTimeout.statusCode)))
 
-const routes = app
+export const routes = app
   .get('/', c => c.text(`${COMPANY.fullName} API is running!`))
   .get('/health', c => c.text('OK'))
   .route('/v1', v1Routes)
@@ -135,14 +135,6 @@ const routes = app
       ERRORS_HTTP.serverError.statusCode
     )
   })
-
-// For client RPC
-export type AppType = ApplyGlobalResponse<
-  typeof routes,
-  {
-    [key in StatusCodeClientError | StatusCodeServerError]: { json: ApiResponseError }
-  }
->
 
 const server = Bun.serve({
   port: env.PORT,
