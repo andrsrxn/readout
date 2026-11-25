@@ -4,9 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
     "start": "next start",
-    "lint": "biome check"
+    "build": "next build && echo Build finished.",
+    "lint": "biome check && echo Lint finished.",
+    "lint:check": "biome ci && echo Lint finished.",
+    "type:check": "tsc --noEmit && echo Type check finished.",
+    "dep:check": "pnpm dlx knip && echo Dep check finished.",
+    "react:check": "pnpm dlx react-doctor@latest . && echo React check finished."
   },
   "engines": {
     "node": "^24",

@@ -9,7 +9,11 @@
   },
   "scripts": {
     "dev": "bun run --hot src/index.ts",
-    "build": "bun build src/index.ts --compile --outfile dist/api"
+    "build": "bun build src/index.ts --compile --outfile dist/api && echo Build finished.",
+    "lint": "biome check && echo Lint finished.",
+    "lint:check": "biome ci && echo Lint finished.",
+    "type:check": "tsc --noEmit && echo Type check finished.",
+    "dep:check": "pnpm dlx knip && echo Dep check finished."
   },
   "dependencies": {
     "@hono/bun": "1.0.1",
