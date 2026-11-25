@@ -9,4 +9,4 @@ node_modules
 **/.next
 **/.turbo
 **/node_modules
-./apps/api/client/
+**/apps/api/client
