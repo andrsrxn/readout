@@ -1,6 +1,6 @@
 import type { ApiResponseError } from '@readout/constants/api'
 import type { ApplyGlobalResponse } from 'hono/client'
-import type { routes } from '@/index'
+import type { routes } from '@/app'
 
 export type AppType = ApplyGlobalResponse<
   typeof routes,
