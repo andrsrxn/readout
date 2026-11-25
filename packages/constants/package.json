@@ -1,0 +1,21 @@
+{
+  "name": "@readout/constants",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./env": "./src/env.ts",
+    "./company": "./src/company.ts",
+    "./media": "./src/media.ts",
+    "./status": "./src/status.ts",
+    "./errors": "./src/errors.ts",
+    "./success": "./src/success.ts",
+    "./api": "./src/api.ts"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "files": [
+    "src"
+  ]
+}

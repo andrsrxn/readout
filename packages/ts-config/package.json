@@ -1,0 +1,16 @@
+{
+  "name": "@readout/ts-config",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./base": "./src/base.json",
+    "./browser": "./src/browser.json"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "files": [
+    "src"
+  ]
+}

@@ -1,0 +1,12 @@
+pnpm-lock.yaml
+.agents
+.github
+CHANGELOG.md
+.turbo
+node_modules
+**/dist
+**/out
+**/.next
+**/.turbo
+**/node_modules
+

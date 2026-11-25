@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "bruno-api-client.bruno",
+    "biomejs.biome",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss"
+  ],
+  "unwantedRecommendations": ["dbaeumer.vscode-eslint"]
+}

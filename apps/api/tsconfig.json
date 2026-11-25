@@ -1,0 +1,11 @@
+{
+  "extends": "@readout/ts-config/base",
+  "compilerOptions": {
+    "types": ["bun"],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src", "scripts"],
+  "exclude": ["node_modules"]
+}
