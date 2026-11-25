@@ -28,7 +28,6 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "incremental": true,
-    "tsBuildInfoFile": "./.tsbuildinfo",
     "forceConsistentCasingInFileNames": true,
     "noUncheckedIndexedAccess": true,
     "removeComments": false,

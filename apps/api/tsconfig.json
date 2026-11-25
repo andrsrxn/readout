@@ -1,6 +1,7 @@
 {
   "extends": "@readout/ts-config/base",
   "compilerOptions": {
+    "tsBuildInfoFile": "./.tsbuildinfo",
     "types": ["bun"],
     "paths": {
       "@/*": ["./src/*"]

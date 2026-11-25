@@ -18,6 +18,7 @@
       "!**/.agents",
       "!**/node_modules",
       "!**/pnpm-lock.yaml",
+      "!**/.tsbuildinfo",
       "!**/*.lock",
       "!**/apps/api/client"
     ]
@@ -212,7 +213,9 @@
       "project": "none"
     }
   },
-
+  "javascript": {
+    "globals": ["Bun"]
+  },
   "json": {
     "parser": {
       "allowComments": true,

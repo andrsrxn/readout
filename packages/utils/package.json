@@ -19,5 +19,8 @@
   ],
   "dependencies": {
     "@readout/constants": "workspace:*"
+  },
+  "devDependencies": {
+    "@readout/ts-config": "workspace:*"
   }
 }

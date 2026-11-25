@@ -14,7 +14,8 @@
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/biome.json"]
     },
     "type:check": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build"],
+      "outputs": [".tsbuildinfo"]
     },
     "test": {
       "persistent": true,
@@ -33,6 +34,7 @@
       "cache": false,
       "persistent": true
     },
+
     "start": {
       "cache": false,
       "persistent": true

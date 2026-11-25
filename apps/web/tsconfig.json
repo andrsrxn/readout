@@ -3,6 +3,7 @@
   "compilerOptions": {
     "types": ["node"],
     "jsx": "react-jsx",
+    "tsBuildInfoFile": "./.tsbuildinfo",
     "plugins": [
       {
         "name": "next"
