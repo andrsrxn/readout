@@ -1,8 +1,8 @@
+import process from 'node:process'
 import type { NextConfig } from 'next'
 import { SERVICES } from '@/constants/services'
 
-// biome-ignore lint/style/noProcessEnv: only way to check
-// biome-ignore lint/correctness/noProcessGlobal: only way to check
+// biome-ignore lint/style/noProcessEnv: only way here
 const isDev = process.env.NODE_ENV === 'development'
 
 const connectServices = `${SERVICES.media} ${SERVICES.analytics} ${SERVICES.api}`
