@@ -1,6 +1,6 @@
 import process from 'node:process'
 import type { NextConfig } from 'next'
-import { SERVICES } from '@/constants/services'
+import { SERVICES } from './constants/services'
 
 // biome-ignore lint/style/noProcessEnv: only way here
 const isDev = process.env.NODE_ENV === 'development'
@@ -13,7 +13,7 @@ const cspHeader = `
     default-src 'self';
     script-src 'self' 'unsafe-inline' ${isDev ? "'unsafe-eval' blob:" : ''} ${scriptServices} ;
     connect-src 'self' ${connectServices};
-    style-src 'self';
+    style-src 'self' 'unsafe-inline';
     frame-src 'self';
     img-src 'self' blob: data: ${imgServices};
     media-src ${imgServices};

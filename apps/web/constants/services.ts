@@ -1,4 +1,4 @@
-import { envClient } from '@/config/env-client'
+import { envClient } from '../config/env-client'
 
 export const SERVICES = {
   media: 'https://res.cloudinary.com',
