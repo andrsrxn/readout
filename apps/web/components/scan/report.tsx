@@ -182,7 +182,7 @@ export const ScanReport = (
                       {(report.metadata.icons.favicon || report.metadata.icons.appleTouch) && (
                         <img
                           crossOrigin='anonymous'
-                          className='size-5 rounded-full'
+                          className='size-5'
                           src={
                             report.metadata.icons.favicon ?? report.metadata.icons.appleTouch ?? ''
                           }
