@@ -1,26 +1,22 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
-  "vcs": { "enabled": false, "clientKind": "git", "useIgnoreFile": true, "defaultBranch": "main" },
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true, "defaultBranch": "main" },
   "files": {
     "ignoreUnknown": true,
     "includes": [
       "**",
-      "!**/.next",
-      "!**/.turbo",
-      "!**/.changeset/*.md",
-      "!**/raw-icons/src/flags",
-      "!**/raw-icons/src/ui",
-      "!**/dist",
-      "!**/out",
-      "!**/build",
-      "!**/*.mjs",
-      "!**/*.cjs",
-      "!**/.agents",
-      "!**/node_modules",
-      "!**/pnpm-lock.yaml",
-      "!**/.tsbuildinfo",
-      "!**/*.lock",
-      "!**/apps/api/client"
+      "!!**/.next",
+      "!!**/.turbo",
+      "!!**/dist",
+      "!!**/ascii",
+      "!!**/build",
+      "!!**/*.mjs",
+      "!!**/*.cjs",
+      "!!**/.agents",
+      "!!**/pnpm-lock.yaml",
+      "!!**/.tsbuildinfo",
+      "!!**/*.lock",
+      "!!**/apps/api/client"
     ]
   },
   "assist": {
@@ -193,7 +189,8 @@
         "noUnknownAtRules": "off"
       },
       "performance": {
-        "noImgElement": "off"
+        "noImgElement": "off",
+        "noJsxPropsBind": "off"
       }
     },
     "domains": {
@@ -208,7 +205,7 @@
       "tailwind": "all",
       "test": "all",
       "turborepo": "all",
-      "types": "all",
+      "types": "none",
       "vue": "none",
       "project": "none"
     }
