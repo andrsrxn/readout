@@ -6,6 +6,7 @@ import process from 'node:process'
 const server = Bun.serve({
   port: env.PORT,
   fetch: app.fetch,
+  idleTimeout: 30,
 })
 
 console.log(`Server running on port ${server.port}`)
