@@ -1,3 +1,5 @@
+import type { StatusCodeContentless, StatusCodeSuccess } from './status'
+
 export const SUCCESS_HTTP = {
   ok: {
     statusCode: 200,
@@ -17,3 +19,9 @@ export const SUCCESS_HTTP = {
 } as const
 
 export type SuccessType = (typeof SUCCESS_HTTP)[keyof typeof SUCCESS_HTTP]['type']
+
+export interface SuccessHttp {
+  statusCode: Exclude<StatusCodeSuccess, StatusCodeContentless>
+  type: SuccessType
+  message: string
+}

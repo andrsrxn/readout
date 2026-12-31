@@ -22,4 +22,6 @@ export interface ApiResponseError {
 
 export type ApiResponse<T> = ApiResponseSuccess<T> | ApiResponseError
 
-export const TIMEOUT_REQUEST = 30_000
+export type ApiSSEResponse<T> = ApiResponseSuccess<T> | ApiResponseError
+
+export const TIMEOUT_REQUEST = 20_000

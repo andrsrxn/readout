@@ -33,6 +33,7 @@ export type StatusCodeClientError =
   | 431
   | 451
 export type StatusCodeServerError = 500 | 501 | 502 | 503 | 504 | 505 | 506 | 507 | 508 | 510 | 511
+// biome-ignore lint/style/noMagicNumbers: -1 is used to indicate an unknown status code
 export type UnofficialStatusCode = -1
 
 export type StatusCode =

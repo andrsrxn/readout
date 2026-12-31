@@ -1,21 +1,24 @@
 export const COMPANY = {
   name: 'READOUT',
   fullName: 'READOUT',
-  category: 'Web App',
-  tagline: 'Get info about any website',
+  category: 'Web Tool',
+  tagline: 'Full Website Analyzer',
   keywords: [
     'analyzer',
-    'brand',
-    'media',
+    'website audit',
     'seo',
     'accessibility',
     'a11y',
-    'saas',
-    'checker',
+    'security',
+    'infrastructure',
+    'tech stack',
+    'performance',
     'metadata',
     'metatags',
+    'saas',
   ],
-  description: 'Get info about any website: Metatags, Brand, Media, SEO, Accessibility, and more.',
+  description:
+    'get a detailed report of any website to improve SEO, performance, security, accessibility, and more.',
   author: {
     name: 'Andres Raxón',
     commercialName: 'andrsrxn',
@@ -23,6 +26,11 @@ export const COMPANY = {
   },
   brand: {
     primaryColor: '#FA4616',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#000000',
+  },
+  repo: {
+    sponsor: 'https://github.com/sponsors/andrsrxn',
+    url: 'https://github.com/andrsrxn/readout',
+    issues: 'https://github.com/andrsrxn/readout/issues',
   },
 } as const

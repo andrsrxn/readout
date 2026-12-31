@@ -15,7 +15,8 @@
     "./status": "./src/status.ts",
     "./errors": "./src/errors.ts",
     "./success": "./src/success.ts",
-    "./api": "./src/api.ts"
+    "./api": "./src/api.ts",
+    "./scan": "./src/scan.ts"
   },
   "peerDependencies": {
     "typescript": "^7"

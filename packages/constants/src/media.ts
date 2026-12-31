@@ -1,7 +1,7 @@
 export const IMAGES = {
   brand: {
     bannerOg: {
-      png: 'https://res.cloudinary.com/dq5nfyajn/image/upload/v1795478948/banner-og_k6wrpz.png',
+      png: 'https://res.cloudinary.com/dq5nfyajn/image/upload/v1798677884/banner-og_g6cch3.png',
     },
 
     symbol: {

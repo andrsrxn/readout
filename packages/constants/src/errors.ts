@@ -1,8 +1,15 @@
+import type { StatusCodeClientError, StatusCodeServerError } from './status'
+
 export const ERRORS_HTTP = {
   unknown: {
     statusCode: 500,
     type: 'UNKNOWN',
     message: 'An unexpected error occurred',
+  },
+  badGateway: {
+    statusCode: 502,
+    type: 'BAD_GATEWAY',
+    message: 'The server received an invalid response from the server',
   },
   networkError: {
     statusCode: 500,
@@ -47,7 +54,7 @@ export const ERRORS_HTTP = {
   requestTimeout: {
     statusCode: 408,
     type: 'REQUEST_TIMEOUT',
-    message: 'The request took too long to complete. Try again later',
+    message: 'The request took too long to complete',
   },
   conflict: {
     statusCode: 409,
@@ -67,7 +74,7 @@ export const ERRORS_HTTP = {
   tooManyRequests: {
     statusCode: 429,
     type: 'TOO_MANY_REQUESTS',
-    message: 'You have exceeded the rate limit. Try again later',
+    message: 'You have exceeded the rate limit',
   },
   serverError: {
     statusCode: 500,
@@ -82,12 +89,12 @@ export const ERRORS_HTTP = {
   serviceUnavailable: {
     statusCode: 503,
     type: 'SERVICE_UNAVAILABLE',
-    message: 'The server is temporarily unable to handle the request. Try again later',
+    message: 'The server is temporarily unable to handle the request',
   },
   gatewayTimeout: {
     statusCode: 504,
     type: 'GATEWAY_TIMEOUT',
-    message: 'The server took too long to respond. Try again later',
+    message: 'The server took too long to respond',
   },
 } as const
 
@@ -97,3 +104,9 @@ export interface ErrorField {
 }
 
 export type ErrorType = (typeof ERRORS_HTTP)[keyof typeof ERRORS_HTTP]['type']
+
+export interface ErrorHttp {
+  statusCode: StatusCodeClientError | StatusCodeServerError
+  type: ErrorType
+  message: string
+}
