@@ -1,0 +1,33 @@
+{
+  "name": "@readout/vitest-config",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "biome check && echo Lint finished.",
+    "lint:check": "biome ci && echo Lint finished.",
+    "type:check": "tsc --noEmit && echo Type check finished."
+  },
+  "exports": {
+    "./base": "./src/base.ts",
+    "./react": "./src/react.ts",
+    "./node": "./src/node.ts"
+  },
+  "peerDependencies": {
+    "typescript": "^7",
+    "vitest": "^5"
+  },
+  "files": [
+    "src"
+  ],
+  "devDependencies": {
+    "@readout/constants": "workspace:*",
+    "@readout/ts-config": "workspace:*",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@vitejs/plugin-react": "6.3.0"
+  },
+  "dependencies": {
+    "jsdom": "31.0.1"
+  }
+}
