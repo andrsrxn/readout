@@ -11,7 +11,7 @@
     "start": "bun run dist/index.js",
     "dev": "bun run --hot src/index.ts",
     "build": "bun build.ts && echo Build finished.",
-    "lint": "biome check --diagnostic-level=error && echo Lint finished.",
+    "lint": "biome check && echo Lint finished.",
     "lint:check": "biome ci && echo Lint finished.",
     "type:check": "tsc --noEmit && echo Type check finished.",
     "dep:check": "pnpm dlx knip && echo Dep check finished."

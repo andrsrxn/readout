@@ -100,6 +100,7 @@ export function TwitterPreview({
             sandbox='allow-scripts allow-same-origin allow-presentation'
             allow='fullscreen; picture-in-picture'
             className='block w-full border-0 bg-black'
+            // biome-ignore lint/style/noInlineStyles: based on variable
             style={{ aspectRatio: playerRatio }}
           />
         ) : (

@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/style/noInlineStyles: calculate progress */
 import type { ScanReport } from '@readout/constants/scan'
 import { cn } from 'cn'
 import { ButtonCopy } from '@/components/shared/button-copy'

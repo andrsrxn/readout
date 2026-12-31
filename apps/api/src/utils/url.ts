@@ -46,6 +46,9 @@ const isBlockedIPv4 = (ip: string) => {
   )
 }
 
+const REGEX_IPV6_PREFIX_FC00 = /^f[cd]/u
+const REGEX_IPV6_PREFIX_FE80 = /^fe[89ab]/u
+
 const isBlockedIPv6 = (ip: string): boolean => {
   const [normalized] = ip.toLowerCase().split('%')
 
@@ -67,12 +70,12 @@ const isBlockedIPv6 = (ip: string): boolean => {
   }
 
   // Unique local addresses (fc00::/7).
-  if (/^f[cd]/u.test(normalized)) {
+  if (REGEX_IPV6_PREFIX_FC00.test(normalized)) {
     return true
   }
 
   // Link-local addresses (fe80::/10).
-  if (/^fe[89ab]/u.test(normalized)) {
+  if (REGEX_IPV6_PREFIX_FE80.test(normalized)) {
     return true
   }
 
@@ -107,6 +110,8 @@ const isBlockedIP = (ip: string): boolean => {
   return true
 }
 
+const REGEX_TRAILING_DOT = /\.$/u
+
 export const validatePublicUrl = async (url: URL): Promise<void> => {
   if (url.protocol !== 'https:') {
     throw new Error('Only HTTPS URLs are allowed')
@@ -116,7 +121,7 @@ export const validatePublicUrl = async (url: URL): Promise<void> => {
     throw new Error('URL credentials are not allowed')
   }
 
-  const hostname = url.hostname.toLowerCase().replace(/\.$/u, '')
+  const hostname = url.hostname.toLowerCase().replace(REGEX_TRAILING_DOT, '')
 
   if (!hostname) {
     throw new Error('Invalid hostname')

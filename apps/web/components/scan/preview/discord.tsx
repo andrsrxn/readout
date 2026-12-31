@@ -33,6 +33,7 @@ export function DiscordPreview({
 
       <div
         className='flex max-w-[432px] overflow-hidden rounded border-l-4 bg-[#2b2d31]'
+        // biome-ignore lint/style/noInlineStyles: based on variable
         style={{ borderLeftColor: themeColor || '#1e1f22' }}>
         <div className='grid min-w-0 flex-1 gap-2 py-2 pr-4 pb-4 pl-3'>
           <div className='min-w-0'>

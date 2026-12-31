@@ -3,6 +3,7 @@
 import { writeFileSync } from 'node:fs'
 import { TECH_FINGERPRINTS } from '@readout/constants/scan'
 import type { SimpleIcon } from 'simple-icons'
+// biome-ignore lint/performance/noNamespaceImport: allowed on dev
 import * as simpleIcons from 'simple-icons'
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/gu, '')

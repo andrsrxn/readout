@@ -479,10 +479,9 @@ export const LightRays = ({
       const glide = 1 - Math.exp(-dt / 0.08)
       shade.x += (pointer.x - shade.x) * glide
       shade.y += (pointer.y - shade.y) * glide
-      // biome-ignore lint/suspicious/noUnnecessaryConditions: false positive
+
       const shading = pointer.inside && s.cursorShadow && !reduced
       shade.presence +=
-        // biome-ignore lint/suspicious/noUnnecessaryConditions: false positive
         ((shading ? 1 : 0) - shade.presence) * (1 - Math.exp(-dt / (shading ? 0.25 : 0.5)))
 
       for (let index = pulses.length - 1; index >= 0; index--) {
@@ -558,7 +557,6 @@ export const LightRays = ({
         Math.abs(aim.y - aimY) > 1e-4 ||
         (shade.presence > 1e-3 &&
           Math.abs(shade.x - pointer.x) + Math.abs(shade.y - pointer.y) > 1e-4) ||
-        // biome-ignore lint/suspicious/noUnnecessaryConditions: false positive
         Math.abs((shading ? 1 : 0) - shade.presence) > 1e-3 ||
         pulses.length > 0
       const busy = s.speed > 0 || opening < 1 || settling
@@ -594,7 +592,7 @@ export const LightRays = ({
 
     const onPointerMove = (event: PointerEvent) => {
       const spot = locate(event)
-      // biome-ignore lint/suspicious/noUnnecessaryConditions: false positive
+
       if (!pointer.inside && spot.inside) {
         shade.x = spot.x
         shade.y = spot.y

@@ -60,7 +60,6 @@ import { resolvePublicTarget } from './utils/network'
 import { sanitizeUrl } from './utils/scan'
 import type { ScanWorkerEventMessage, ScanWorkerInput } from './utils/worker'
 
-
 // types
 
 type TechCategoryKey = keyof ScanReport['techStack']
@@ -875,9 +874,9 @@ self.onmessage = async (event: MessageEvent<ScanWorkerInput>) => {
   let isClosingBrowser = false
 
   try {
-    browser =  await chromium.launch({
-          headless: true,
-        })
+    browser = await chromium.launch({
+      headless: true,
+    })
 
     const context = await browser.newContext({
       userAgent: SCANNER_USER_AGENT,
@@ -1347,6 +1346,7 @@ self.onmessage = async (event: MessageEvent<ScanWorkerInput>) => {
       })
 
       await Promise.race([
+        // biome-ignore lint/suspicious/noPlaywrightNetworkidle: wait for media to load
         page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => undefined),
         new Promise(resolve => setTimeout(resolve, 1500)),
       ])

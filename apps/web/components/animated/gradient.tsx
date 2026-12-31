@@ -950,7 +950,7 @@ export const GradientASCII = ({
     const onPointerMove = (event: PointerEvent) => {
       locate(event)
       const s = settingsRef.current
-      // biome-ignore lint/suspicious/noUnnecessaryConditions: false positive
+
       if (!(pointer.inside && s.mouseInteraction) || reduce) {
         return
       }
@@ -980,7 +980,7 @@ export const GradientASCII = ({
     const onPointerDown = (event: PointerEvent) => {
       locate(event)
       const s = settingsRef.current
-      // biome-ignore lint/suspicious/noUnnecessaryConditions: false positive
+
       if (!(pointer.inside && s.clickEffect) || reduce) {
         return
       }

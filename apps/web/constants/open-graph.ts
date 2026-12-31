@@ -59,16 +59,18 @@ function absolute(src: string | null, base: string): string | null {
   }
 }
 
+const REGEX_WWW = /^www\./u
+
 export function getHostname(url?: string | null): string {
   const raw = clean(url)
   if (!raw) {
     return ''
   }
   try {
-    return new URL(raw).hostname.replace(/^www\./u, '')
+    return new URL(raw).hostname.replace(REGEX_WWW, '')
   } catch {
     try {
-      return new URL(`https://${raw}`).hostname.replace(/^www\./u, '')
+      return new URL(`https://${raw}`).hostname.replace(REGEX_WWW, '')
     } catch {
       return raw
     }
