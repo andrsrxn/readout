@@ -14,7 +14,7 @@ export const baseMetadata: Metadata = {
   metadataBase: SITE.baseUrl,
   title: {
     template: `%s | ${COMPANY.name}`,
-    default: `${COMPANY.fullName}`,
+    default: `${COMPANY.fullName} | ${COMPANY.tagline}`,
   },
   alternates: {
     canonical: '/',
