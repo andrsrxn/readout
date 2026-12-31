@@ -1,8 +1,9 @@
-// import { zValidator } from '@hono/zod-validator'
-// import { sendFieldValidationErrors } from '../utils/errors'
+import { zValidator } from '@hono/zod-validator'
+import { websiteUrlSchema } from '@readout/schemas/url'
+import { sendFieldValidationErrors } from '../utils/errors'
 
-// export const validateNoteOrderData = zValidator('json', updateNoteOrderSchema, result => {
-//   if (!result.success) {
-//     return sendFieldValidationErrors({ errors: result.error })
-//   }
-// })
+export const validateScanWebsiteInput = zValidator('json', websiteUrlSchema, (result, c) => {
+  if (!result.success) {
+    return sendFieldValidationErrors({ errors: result.error, c })
+  }
+})
