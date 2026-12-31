@@ -7,5 +7,3 @@ pre-push:
       run: pnpm lint:check
     type:
       run: pnpm type:check
-    # test:
-    #   run: pnpm test:check
