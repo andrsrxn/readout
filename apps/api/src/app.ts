@@ -46,6 +46,7 @@ export const app = new Hono({
   .use(requestId({ generator: () => generateShortId() }))
   .use(
     secureHeaders({
+      removePoweredBy: true,
       referrerPolicy: 'strict-origin-when-cross-origin',
       xDnsPrefetchControl: 'on',
       xPermittedCrossDomainPolicies: 'none',
@@ -86,7 +87,7 @@ export const routes = app
     )
   })
   .onError((err, c) => {
-    console.error(err)
+    console.error('Global error: ', err)
 
     if (err instanceof HTTPException) {
       // if is request time out throw error
