@@ -19,12 +19,12 @@ A full-stack TypeScript website analyzer tool that audits public web pages in a 
 - **axe-core**
 - **Redis with @upstash/redis**
 - **Vercel Object Storage**
-- **Railway**: API Host
+- **Render**: API Host
 - **Vercel**: Web Host
 
 ## Features
 
-- **Robots.txt Compliance**: Honors robots.txt directives and stops the scan before proceeding if the target path is disallowed.
+- **Robots.txt Compliance**: Respect `robots.txt` directives and won't continue the scan if the target path is disallowed or is unreachable.
 - **Worker Queue**: Routes scans through an internal worker queue with concurrency limits.
 - **Automatic Dequeueing**: Automatically starts queued scans as soon as a worker slot opens.
 - **Queue Recovery**: Restores and resumes pending scan queue state after a server restart.
@@ -45,6 +45,7 @@ A full-stack TypeScript website analyzer tool that audits public web pages in a 
 ## Known Limitations
 
 - The worker runs in memory and only two scans at a time. To scale, it should run in a separate service with a job queue (e.g. BullMQ with Redis).
+- For demo purposes, the API is hosted in a free Render web service, it could take more time to start the first time, also, the idle timeout is 15 minutes.
 
 ## Monorepo
 
