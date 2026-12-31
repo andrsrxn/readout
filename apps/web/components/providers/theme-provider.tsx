@@ -6,7 +6,7 @@ import type { ComponentProps } from 'react'
 function ThemeProvider({ children, ...props }: ComponentProps<typeof NextThemesProvider>) {
   return (
     <NextThemesProvider
-      disableTransitionOnChange
+      disableTransitionOnChange={false}
       attribute='class'
       defaultTheme='system'
       enableSystem
