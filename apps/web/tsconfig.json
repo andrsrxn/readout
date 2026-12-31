@@ -1,7 +1,7 @@
 {
   "extends": "@readout/ts-config/browser",
   "compilerOptions": {
-    "types": ["node"],
+    "types": ["node", "bun"],
     "jsx": "react-jsx",
     "tsBuildInfoFile": "./.tsbuildinfo",
     "plugins": [
@@ -19,7 +19,9 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    "vitest.config.ts",
+    "scripts/generate-icons.ts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", ".next/dev/types/validator.ts"]
 }

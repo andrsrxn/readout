@@ -5,9 +5,8 @@ import { SERVICES } from './constants/services'
 // biome-ignore lint/style/noProcessEnv: only way here
 const isDev = process.env.NODE_ENV === 'development'
 
-const connectServices = `${SERVICES.media} ${SERVICES.analytics} ${SERVICES.api}`
+const connectServices = `${SERVICES.media} ${SERVICES.screenshots} ${SERVICES.analytics} ${SERVICES.api}`
 const scriptServices = `${SERVICES.analytics}`
-const imgServices = `${SERVICES.media}`
 
 const cspHeader = ` 
     default-src 'self';
@@ -15,8 +14,8 @@ const cspHeader = `
     connect-src 'self' ${connectServices};
     style-src 'self' 'unsafe-inline';
     frame-src 'self';
-    img-src 'self' blob: data: ${imgServices};
-    media-src ${imgServices};
+    img-src https: data:;
+    media-src https: data:;
     object-src 'none';
     font-src 'self';
     worker-src 'self' ${isDev ? ' blob:' : ''};

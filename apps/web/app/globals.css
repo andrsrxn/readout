@@ -51,7 +51,7 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
+  --background: oklch(99% 0.01 33.097);
   --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.141 0.005 285.823);
@@ -66,8 +66,8 @@
   --accent: oklch(0.967 0.001 286.375);
   --accent-foreground: oklch(0.21 0.006 285.885);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
+  --border: oklch(90.714% 0.01286 48.273);
+  --input: oklch(1 0 0);
   --ring: oklch(0.705 0.015 286.067);
   --chart-1: oklch(0.879 0.169 91.605);
   --chart-2: oklch(0.769 0.188 70.08);
@@ -86,9 +86,9 @@
 }
 
 .dark {
-  --background: oklch(0.141 0.005 285.823);
+  --background: oklch(14.865% 0.01919 34.312);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.006 285.885);
+  --card: oklch(20.199% 0.01143 48.058);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.21 0.006 285.885);
   --popover-foreground: oklch(0.985 0 0);
@@ -101,8 +101,8 @@
   --accent: oklch(0.274 0.006 286.033);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  --border: oklch(92.679% 0.01448 64.153 / 0.1);
+  --input: oklch(1 0 0 / 20%);
   --ring: oklch(0.552 0.016 285.938);
   --chart-1: oklch(0.879 0.169 91.605);
   --chart-2: oklch(0.769 0.188 70.08);
@@ -120,16 +120,18 @@
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50 min-w-0;
+  *,
+  :before,
+  :after {
+    @apply border-border outline-ring/50 selection:bg-primary min-w-0 selection:text-white;
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground transition-colors duration-400 ease-in-out print:bg-white;
   }
 
   html {
-    @apply font-body h-full scrollbar-gutter-stable overscroll-contain text-[100%] antialiased;
+    @apply font-body h-full overscroll-contain text-[100%] antialiased;
   }
 
   body,
@@ -160,7 +162,11 @@
   }
 
   [id] {
-    scroll-margin-top: 80px;
+    scroll-margin-top: 45px;
+  }
+
+  .icon-ui {
+    @apply pointer-events-none shrink-0;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -170,6 +176,12 @@
       animation: none !important;
       scroll-behavior: auto !important;
       transition: none !important;
+    }
+  }
+  @media print {
+    * {
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
     }
   }
 }
