@@ -54,7 +54,7 @@ export function handleFatalCrash({
   error: unknown | Error
   server: Bun.Server<undefined>
 }) {
-  console.error(`💥 Fatal ${type}:`, error)
+  console.error(`Fatal ${type}:`, error)
   // Force stop immediately (true = don't wait for in-flight requests)
   try {
     server.stop(true)
@@ -64,10 +64,16 @@ export function handleFatalCrash({
 }
 
 export function sendFieldValidationErrors({ errors, c }: { errors: $ZodError; c: Context }) {
-  const filteredErrors = errors.issues.map(issue => ({
-    field: issue.path[0]?.toString() ?? '',
-    message: issue.message,
-  }))
+  const byField = new Map<string, string>()
 
-  return generateApiResponseError({ error: ERRORS_HTTP.badRequest, c, errors: filteredErrors })
+  for (const issue of errors.issues) {
+    const field = issue.path.map(String).join('.') // 'url', or 'items.0.name' for nested fields
+    if (!byField.has(field)) {
+      byField.set(field, issue.message)
+    }
+  }
+
+  const fieldErrors = [...byField].map(([field, message]) => ({ field, message }))
+
+  return generateApiResponseError({ error: ERRORS_HTTP.badRequest, c, errors: fieldErrors })
 }

@@ -1,6 +1,6 @@
 import type { ApiResponseError, ApiResponseSuccess, ResponseError } from '@readout/constants/api'
-import type { ERRORS_HTTP } from '@readout/constants/errors'
-import { SUCCESS_HTTP } from '@readout/constants/success'
+import type { ErrorHttp } from '@readout/constants/errors'
+import { SUCCESS_HTTP, type SuccessHttp } from '@readout/constants/success'
 import type { Context } from 'hono'
 
 export function generateApiResponseError({
@@ -9,7 +9,7 @@ export function generateApiResponseError({
   details,
   errors,
 }: {
-  error: (typeof ERRORS_HTTP)[keyof typeof ERRORS_HTTP]
+  error: ErrorHttp
   c: Context
   details?: ResponseError['details']
   errors?: ResponseError['errors']
@@ -36,7 +36,7 @@ export function generateApiResponseSuccess<T>({
   c,
 }: {
   data: T
-  success?: (typeof SUCCESS_HTTP)[keyof typeof SUCCESS_HTTP]
+  success?: SuccessHttp
   c: Context
 }) {
   return c.json<ApiResponseSuccess<T>>(
