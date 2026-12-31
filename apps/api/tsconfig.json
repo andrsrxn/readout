@@ -1,9 +1,9 @@
 {
-  "extends": "@readout/ts-config/base",
+  "extends": "@readout/ts-config/browser",
   "compilerOptions": {
     "tsBuildInfoFile": "./.tsbuildinfo",
     "types": ["bun"]
   },
-  "include": ["src", "scripts"],
+  "include": ["src", "scripts", "__tests__", "build.ts"],
   "exclude": ["node_modules"]
 }
