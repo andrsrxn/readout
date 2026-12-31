@@ -1,92 +1,92 @@
 {
-  "version": 2,
   "skills": {
     "accessibility": {
+      "computedHash": "2174f783a038a7ca4869c4c18e14726ec13b9c6b705d59253f647d0ca37cb78d",
       "source": "addyosmani/web-quality-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "2174f783a038a7ca4869c4c18e14726ec13b9c6b705d59253f647d0ca37cb78d"
+      "sourceType": "autoskills-registry"
     },
     "andrsrxn-icons": {
-      "source": "andrsrxn/icons",
-      "commit": "9bd363b9558ca712f34d0dcd7670556d40ae0519",
-      "sourceType": "github",
+      "commit": "43539709441817f9266de6c13f8eb59aaa16f76f",
+      "computedHash": "c6c3730932d7fcc33c6aedade42306d1cb4401d0ae2beb42a96793555d651678",
       "skillPath": "skills/andrsrxn-icons/SKILL.md",
-      "computedHash": "35da4db959a2fff6682ade0e97e5c9b25e636beb810e689d4fa4b01dc2200f5b"
+      "source": "andrsrxn/icons",
+      "sourceType": "github"
     },
     "bun": {
+      "computedHash": "1386ed5490ed278e38312a416c9aa074dbe3849f32ae7f841e4142fef5d4df94",
       "source": "midudev/autoskills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "1386ed5490ed278e38312a416c9aa074dbe3849f32ae7f841e4142fef5d4df94"
+      "sourceType": "autoskills-registry"
     },
     "composition-patterns": {
+      "computedHash": "c124390cc3441844903ada94cb5820b23d922f2d0ad34e01e029e410197c8a32",
       "source": "vercel-labs/agent-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "c124390cc3441844903ada94cb5820b23d922f2d0ad34e01e029e410197c8a32"
+      "sourceType": "autoskills-registry"
     },
     "frontend-design": {
+      "computedHash": "a4e6516a601f72ffd8bcd0d64609e8ba724d2ce92569a059a6890a5caadf072b",
       "source": "anthropics/skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "a4e6516a601f72ffd8bcd0d64609e8ba724d2ce92569a059a6890a5caadf072b"
+      "sourceType": "autoskills-registry"
     },
     "hono": {
+      "computedHash": "ee8309477b66026b815cabedc7b8bd4709741c602802efd31dffc94c57ff7190",
       "source": "honojs/skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "ee8309477b66026b815cabedc7b8bd4709741c602802efd31dffc94c57ff7190"
+      "sourceType": "autoskills-registry"
     },
     "next-cache-components-adoption": {
+      "computedHash": "1642ae2a1bc48f484240cb9c9669e32846aa5e4f9fa68cd650ad4817fa070711",
       "source": "vercel/next.js",
-      "sourceType": "autoskills-registry",
-      "computedHash": "1642ae2a1bc48f484240cb9c9669e32846aa5e4f9fa68cd650ad4817fa070711"
+      "sourceType": "autoskills-registry"
     },
     "nodejs-backend-patterns": {
+      "computedHash": "ec099fc7d7ece12e8a89c24b12eff36f27dd243db15c5a70f3df8406ec9c738e",
       "source": "wshobson/agents",
-      "sourceType": "autoskills-registry",
-      "computedHash": "ec099fc7d7ece12e8a89c24b12eff36f27dd243db15c5a70f3df8406ec9c738e"
+      "sourceType": "autoskills-registry"
     },
     "nodejs-best-practices": {
+      "computedHash": "2c543ab51c9c4093c8a94aa615f39ca55d93835816aeeaa5bbd89261d85c584c",
       "source": "sickn33/antigravity-awesome-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "2c543ab51c9c4093c8a94aa615f39ca55d93835816aeeaa5bbd89261d85c584c"
+      "sourceType": "autoskills-registry"
     },
     "react-best-practices": {
+      "computedHash": "502eb06700e2c3cb1bd7f710860528f72281320bd5171a2087b05a090b573dc1",
       "source": "vercel-labs/agent-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "502eb06700e2c3cb1bd7f710860528f72281320bd5171a2087b05a090b573dc1"
+      "sourceType": "autoskills-registry"
     },
     "seo": {
+      "computedHash": "7495da57766c99f787a729d4a21234ecb5d29d90f304a0d9a5996dcdc1eec048",
       "source": "addyosmani/web-quality-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "7495da57766c99f787a729d4a21234ecb5d29d90f304a0d9a5996dcdc1eec048"
+      "sourceType": "autoskills-registry"
     },
     "shadcn": {
+      "computedHash": "bb3ef47ffe878da022cf38d6045b1bc1a47993c28719f9fc8413939beaa95250",
       "source": "shadcn/ui",
-      "sourceType": "autoskills-registry",
-      "computedHash": "bb3ef47ffe878da022cf38d6045b1bc1a47993c28719f9fc8413939beaa95250"
+      "sourceType": "autoskills-registry"
     },
     "tailwind-css-patterns": {
+      "computedHash": "8fd534b64b3f305ade80c207e2f9ba4338d5e409e355af9f724c36764b6709c1",
       "source": "giuseppe-trisciuoglio/developer-kit",
-      "sourceType": "autoskills-registry",
-      "computedHash": "8fd534b64b3f305ade80c207e2f9ba4338d5e409e355af9f724c36764b6709c1"
+      "sourceType": "autoskills-registry"
     },
     "tailwind-v4-shadcn": {
+      "computedHash": "c4cbd4cecb0da6f7f9e3c8826da87f3d05feb586e3560e62d89b95ab22b8df35",
       "source": "secondsky/claude-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "c4cbd4cecb0da6f7f9e3c8826da87f3d05feb586e3560e62d89b95ab22b8df35"
+      "sourceType": "autoskills-registry"
     },
     "turborepo": {
+      "computedHash": "0f42bba21f1ccfae78255a5d8a5c96b341a4348e9c16fa55edf8d9a4ecbf77a6",
       "source": "vercel/turborepo",
-      "sourceType": "autoskills-registry",
-      "computedHash": "0f42bba21f1ccfae78255a5d8a5c96b341a4348e9c16fa55edf8d9a4ecbf77a6"
+      "sourceType": "autoskills-registry"
     },
     "typescript-advanced-types": {
+      "computedHash": "cb5d18bc19191b388cc49c15ff98dcbc714fa343373d078be00833e8a18ef291",
       "source": "wshobson/agents",
-      "sourceType": "autoskills-registry",
-      "computedHash": "cb5d18bc19191b388cc49c15ff98dcbc714fa343373d078be00833e8a18ef291"
+      "sourceType": "autoskills-registry"
     },
     "zod": {
+      "computedHash": "2e6455bb2c68a46f88db0fef1151cdb4d0a50b57b6a0cdbe7fa3b68641adf45b",
       "source": "pproenca/dot-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "2e6455bb2c68a46f88db0fef1151cdb4d0a50b57b6a0cdbe7fa3b68641adf45b"
+      "sourceType": "autoskills-registry"
     }
-  }
+  },
+  "version": 2
 }
