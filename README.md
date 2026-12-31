@@ -29,12 +29,15 @@ A full-stack TypeScript website analyzer tool that audits public web pages in a 
 - **Automatic Dequeueing**: Automatically starts queued scans as soon as a worker slot opens.
 - **Queue Recovery**: Restores and resumes pending scan queue state after a server restart.
 - **Canceling**: Users can cancel a scan when it is in the queue or in progress.
+- **Failure Retry Window**: Allows retrying a failed scan after a 2-hour cooldown.
 - **Rate Limiters**: Max of 2 scan requests from the same IP address per day.
 - **Live SSE Progress**: Streams real-time scan status updates to the UI via Server-Sent Events.
 - **Shareable Links**: Generates unique URLs so scan results can be shared directly.
 - **Actionable Guidance**: Surfaces checks, remediation advice, and reference links for web best practices.
 - **Rich Link Previews**: Renders live Open Graph metadata and favicon previews for most website cards.
-- **Failure Retry Window**: Allows retrying a failed scan after a 2-hour cooldown.
+- **Animated Backgrounds**: ASCII patterns in the background according to the Website Branding.
+- **TOC**: Table of contents with instant scroll to the selected section.
+- **Themes**: Light and dark mode available.
 - **Result Retention**: Keeps completed scan reports accessible for 24 hours.
 - **Neutral Diagnostics**: Reports raw findings without scores or rankings, leaving final judgment to the user.
 - **Security**: Enforces layered safeguards, including SSRF protection, transfer budgets, redirect tracking, and additional runtime limits.
