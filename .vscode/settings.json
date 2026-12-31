@@ -7,6 +7,18 @@
     "source.removeUnused.ts": "never",
     "source.fixAll.biome": "explicit"
   },
+  "tailwindCSS.files.exclude": [
+    "**/.git/**",
+    "**/node_modules/**",
+    "**/.hg/**",
+    "**/.svn/**",
+    "**/dist/**",
+    "**/.next/**",
+    "**/.turbo/**",
+    "**/apps/api/**"
+  ],
+  "tailwindCSS.lint.suggestCanonicalClasses": "ignore",
+  "tailwindCSS.experimental.configFile": "apps/web/app/globals.css",
   "files.insertFinalNewline": true,
   "files.eol": "\n",
   "editor.defaultFormatter": "esbenp.prettier-vscode"
