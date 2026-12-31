@@ -1,0 +1,32 @@
+{
+  "name": "@readout/schemas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "biome check && echo Lint finished.",
+    "lint:check": "biome ci && echo Lint finished.",
+    "type:check": "tsc --noEmit && echo Type check finished.",
+    "test": "vitest",
+    "test:check": "vitest run"
+  },
+  "exports": {
+    "./url": "./src/url.ts"
+  },
+  "peerDependencies": {
+    "typescript": "^7",
+    "zod": "^4"
+  },
+  "files": [
+    "src"
+  ],
+  "dependencies": {
+    "@readout/constants": "workspace:*"
+  },
+  "devDependencies": {
+    "@readout/ts-config": "workspace:*",
+    "@types/node": "24.19.2",
+    "@readout/vitest-config": "workspace:*",
+    "vitest": "5.1.2"
+  }
+}
