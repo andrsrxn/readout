@@ -1,6 +1,6 @@
 {
   "extends": "@readout/ts-config/base",
-  "include": ["src"],
+  "include": ["src", "__tests__", "vitest.config.ts"],
   "compilerOptions": {
     "tsBuildInfoFile": "./.tsbuildinfo"
   },

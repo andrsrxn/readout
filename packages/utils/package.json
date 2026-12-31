@@ -6,7 +6,9 @@
   "scripts": {
     "lint": "biome check && echo Lint finished.",
     "lint:check": "biome ci && echo Lint finished.",
-    "type:check": "tsc --noEmit && echo Type check finished."
+    "type:check": "tsc --noEmit && echo Type check finished.",
+    "test": "vitest",
+    "test:check": "vitest run"
   },
   "exports": {
     "./env": "./src/env.ts"
@@ -21,6 +23,8 @@
     "@readout/constants": "workspace:*"
   },
   "devDependencies": {
-    "@readout/ts-config": "workspace:*"
+    "@readout/ts-config": "workspace:*",
+    "@readout/vitest-config": "workspace:*",
+    "vitest": "5.1.2"
   }
 }
