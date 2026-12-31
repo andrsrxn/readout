@@ -10,3 +10,4 @@ allowBuilds:
   lightningcss-cli: true
   lefthook: true
   '@swc/core': true
+  core-js: true
