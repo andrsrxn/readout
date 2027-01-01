@@ -46,8 +46,8 @@ import {
 } from '@readout/constants/scan'
 import { put } from '@vercel/blob'
 import {
-  type APIResponse,
   type Browser,
+  type BrowserContext,
   chromium,
   type Request as PlaywrightRequest,
   type Response as PlaywrightResponse,
@@ -871,6 +871,7 @@ self.onmessage = async (event: MessageEvent<ScanWorkerInput>) => {
   }
 
   let browser: Browser | null = null
+  let context: BrowserContext | null = null
   let isClosingBrowser = false
 
   try {
@@ -878,7 +879,7 @@ self.onmessage = async (event: MessageEvent<ScanWorkerInput>) => {
       headless: true,
     })
 
-    const context = await browser.newContext({
+    context = await browser.newContext({
       userAgent: SCANNER_USER_AGENT,
       viewport: {
         width: 1440,
@@ -899,140 +900,28 @@ self.onmessage = async (event: MessageEvent<ScanWorkerInput>) => {
         ? new Map(initialPins)
         : new Map<string, string>(Object.entries(initialPins ?? {}))
 
-    const isTransientReset = (err: unknown): boolean => {
-      const msg = err instanceof Error ? err.message : String(err)
-      return (
-        msg.includes('ECONNRESET') ||
-        msg.includes('EPIPE') ||
-        msg.includes('ETIMEDOUT') ||
-        msg.includes('ERR_CONNECTION_RESET')
-      )
-    }
-
-    // pnpm dev vercel.com input and check error
     await context.route('**/*', async route => {
       const req = route.request()
       const frame = req.frame()
       const targetPage = frame?.page()
 
       if (!targetPage || targetPage.isClosed()) {
+        await route.abort('failed').catch(() => undefined)
         return
       }
 
-      let settled = false
-
-      const safeAbort = async (errorCode = 'failed') => {
-        if (settled || targetPage.isClosed()) {
-          return
-        }
-        settled = true
-        try {
-          await route.abort(errorCode)
-        } catch {
-          // Already handled or closing
-        }
-      }
-
-      const safeFulfill = async (response: APIResponse) => {
-        if (settled || targetPage.isClosed()) {
-          return
-        }
-        settled = true
-        try {
-          await route.fulfill({ response })
-        } catch {
-          // Already handled or closing
-        }
-      }
-
-      let target: Awaited<ReturnType<typeof resolvePublicTarget>>
       try {
-        target = await resolvePublicTarget(req.url())
+        const target = await resolvePublicTarget(req.url())
+
+        const pinnedIp = pinnedHostIps.get(target.host) ?? target.pinnedIp ?? '0'
+
+        pinnedHostIps.set(target.host, pinnedIp)
+
+        // Continue without buffering the response in Bun.
+        await route.continue()
       } catch {
-        await safeAbort('accessdenied')
-        return
+        await route.abort('accessdenied').catch(() => undefined)
       }
-
-      // Pin first validated IP per host during the scan to reduce rebinding windows
-      const pinnedIp = pinnedHostIps.get(target.host) ?? target.pinnedIp ?? '0'
-      pinnedHostIps.set(target.host, pinnedIp)
-
-      const isMainDocument = req.isNavigationRequest() && frame === targetPage.mainFrame()
-
-      let response: APIResponse
-      try {
-        response = await route.fetch({ timeout: 15_000 })
-      } catch (err) {
-        const isRetryableResource =
-          isTransientReset(err) &&
-          !['media', 'websocket', 'eventsource'].includes(req.resourceType())
-
-        if (isRetryableResource && !targetPage.isClosed()) {
-          try {
-            response = await route.fetch({ timeout: 15_000 })
-          } catch (retryErr) {
-            if (!isMainDocument) {
-              await safeAbort('failed')
-              return
-            }
-            throw retryErr
-          }
-        } else if (isMainDocument) {
-          throw err
-        } else {
-          await safeAbort('failed')
-          return
-        }
-      }
-      const headers = response.headers()
-      const rawContentLength = headers['content-length']?.split(',')[0]?.trim()
-      const parsedContentLength = rawContentLength ? Number(rawContentLength) : Number.NaN
-      const hasValidContentLength = Number.isFinite(parsedContentLength) && parsedContentLength > 0
-      const isDocument = req.resourceType() === 'document'
-
-      if (hasValidContentLength) {
-        if (isDocument && parsedContentLength > MAX_DOCUMENT_HTML_BYTES) {
-          budgetFailureMessage ??= SCAN.errors.documentTooLarge.message
-          await safeAbort('failed')
-          return
-        }
-
-        if (budgetTransferredBytes + parsedContentLength > MAX_TOTAL_TRANSFERRED_BYTES) {
-          budgetFailureMessage ??= SCAN.errors.transferBudgetExceeded.message
-          await safeAbort('failed')
-          return
-        }
-
-        budgetTransferredBytes += parsedContentLength
-        await safeFulfill(response)
-        return
-      }
-
-      // Fallback when Content-Length is omitted (chunked encoding)
-      const body = await response.body()
-      const contentEncoding = headers['content-encoding']?.toLowerCase() ?? ''
-      const isCompressed =
-        contentEncoding.includes('gzip') ||
-        contentEncoding.includes('br') ||
-        contentEncoding.includes('zstd')
-
-      // Estimate wire bytes if compressed so uncompressed JS/HTML doesn't falsely blow the 25MB wire budget
-      const estimatedWireBytes = isCompressed ? Math.ceil(body.byteLength * 0.35) : body.byteLength
-
-      if (isDocument && body.byteLength > MAX_DOCUMENT_HTML_BYTES) {
-        budgetFailureMessage ??= SCAN.errors.documentTooLarge.message
-        await safeAbort('failed')
-        return
-      }
-
-      if (budgetTransferredBytes + estimatedWireBytes > MAX_TOTAL_TRANSFERRED_BYTES) {
-        budgetFailureMessage ??= SCAN.errors.transferBudgetExceeded.message
-        await safeAbort('failed')
-        return
-      }
-
-      budgetTransferredBytes += estimatedWireBytes
-      await safeFulfill(response)
     })
 
     const page = await context.newPage()
@@ -1252,14 +1141,16 @@ self.onmessage = async (event: MessageEvent<ScanWorkerInput>) => {
         pushConsoleEntry(consoleWarnings, entry)
       }
     })
-
     page.on('response', response => {
       const request = response.request()
       const sanitizedUrl = sanitizeUrl(request.url())
       const status = response.status()
+      const headers = response.headers()
 
+      // HTTP errors
       if (status >= 400 && httpErrors.length < MAX_ERROR_ENTRIES) {
         const statusText = response.statusText()
+
         httpErrors.push({
           url: sanitizedUrl,
           method: request.method(),
@@ -1269,16 +1160,47 @@ self.onmessage = async (event: MessageEvent<ScanWorkerInput>) => {
         })
       }
 
+      // Transfer budget
+      const rawContentLength = headers['content-length']
+      const contentLength = rawContentLength
+        ? Number(rawContentLength.split(',')[0]?.trim())
+        : Number.NaN
+
+      const hasValidContentLength = Number.isSafeInteger(contentLength) && contentLength > 0
+
+      if (
+        hasValidContentLength &&
+        request.method() !== 'HEAD' &&
+        status !== 304 &&
+        status !== 204
+      ) {
+        budgetTransferredBytes += contentLength
+
+        if (budgetTransferredBytes > MAX_TOTAL_TRANSFERRED_BYTES) {
+          budgetFailureMessage ??= SCAN.errors.transferBudgetExceeded.message
+        }
+      }
+
+      // Individual HTML document limit
+      if (
+        request.resourceType() === 'document' &&
+        hasValidContentLength &&
+        contentLength > MAX_DOCUMENT_HTML_BYTES
+      ) {
+        budgetFailureMessage ??= SCAN.errors.documentTooLarge.message
+
+        // Stop further page activity
+        page.close().catch(() => undefined)
+      }
+
+      // Captured request status
       const index = requestIndexed.get(request)
       const capturedRequest = index === undefined ? undefined : capturedRequests[index]
 
-      if (!capturedRequest) {
-        return
+      if (capturedRequest) {
+        capturedRequest.status = status
       }
-
-      capturedRequest.status = status
     })
-
     page.on('requestfailed', request => {
       const rawSanitizedUrl = sanitizeUrl(request.url())
       const sanitizedUrl =
@@ -3297,7 +3219,7 @@ self.onmessage = async (event: MessageEvent<ScanWorkerInput>) => {
     await failScan(SCAN.errors.internalError.message)
   } finally {
     isClosingBrowser = true
-    // await Promise.allSettled(Array.from(pendingSizeTasks))
+    await context?.close().catch(() => undefined)
     await browser?.close().catch(() => undefined)
   }
 }
