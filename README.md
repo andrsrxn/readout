@@ -37,6 +37,7 @@ A full-stack TypeScript website analyzer tool that audits public web pages in a 
 - **Rich Link Previews**: Renders live Open Graph metadata and favicon previews for most website cards.
 - **Animated Backgrounds**: ASCII patterns in the background according to the Website Branding.
 - **TOC**: Table of contents with instant scroll to the selected section.
+- **Error Handling**: Clear, descriptive, and specific error messages when a scan fails or encounters issues, throughout the whole app (texts, toasts, and cards).
 - **Themes**: Light and dark mode available.
 - **Result Retention**: Keeps completed scan reports accessible for 24 hours.
 - **Neutral Diagnostics**: Reports raw findings without scores or rankings, leaving final judgment to the user.
